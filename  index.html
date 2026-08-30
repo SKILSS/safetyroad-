@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UrbanRoads — Mobile</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/d3@7/dist/d3.min.js"></script>
+  <script src="config.example.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <strong id="app-title">UrbanRoads</strong>
+        <small id="app-sub">Kazan & Russia</small>
+      </div>
+      <div class="top-actions">
+        <button id="btn-settings" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <main class="content">
+      <section id="page-map" class="page active" aria-hidden="false">
+        <div class="map-wrap">
+          <div id="map-container" class="map-container"></div>
+          <div id="map-overlay" class="map-overlay">
+            <input id="map-search" type="search" placeholder="Search region or address" />
+            <div id="map-count" class="map-count"></div>
+          </div>
+        </div>
+        <div class="report-list-panel" id="report-list-panel">
+          <div class="panel-header">
+            <h3 id="list-title">Reports</h3>
+            <button id="btn-refresh" class="btn">⟳</button>
+          </div>
+          <ul id="report-list" class="report-list"></ul>
+        </div>
+      </section>
+
+      <section id="page-report" class="page" aria-hidden="true">
+        <div class="card form-card">
+          <h2 id="report-title">Report a Problem</h2>
+          <form id="report-form" class="report-form" novalidate>
+            <label id="lbl-category">Category *</label>
+            <select id="category" required>
+              <option value="">Select</option>
+              <option value="Pothole">Pothole</option>
+              <option value="Damaged Asphalt">Damaged Asphalt</option>
+              <option value="Road Marking">Road Marking</option>
+              <option value="Traffic Light">Traffic Light</option>
+              <option value="Street Lighting">Street Lighting</option>
+              <option value="Sidewalk">Sidewalk</option>
+              <option value="Drainage">Drainage</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label id="lbl-severity">Severity *</label>
+            <select id="severity" required>
+              <option value="">Select</option>
+              <option value="1">1 — Low</option>
+              <option value="2">2 — Moderate</option>
+              <option value="3">3 — Medium</option>
+              <option value="4">4 — High</option>
+              <option value="5">5 — Critical</option>
+            </select>
+
+            <label id="lbl-address">Address</label>
+            <input id="address" type="text" placeholder="Enter address or use location" />
+
+            <label id="lbl-desc">Description *</label>
+            <textarea id="description" rows="4" required></textarea>
+
+            <label id="lbl-photo">Photo</label>
+            <input id="photo" type="file" accept="image/*" />
+            <div id="photo-preview" class="photo-preview" hidden><img id="photo-img" alt="preview" /></div>
+
+            <div class="form-row">
+              <button type="button" id="btn-geolocate" class="btn">Use my location</button>
+              <button type="button" id="btn-pick" class="btn">Pick on map</button>
+              <div id="coords" class="coords">Lat: —, Lon: —</div>
+            </div>
+
+            <div class="form-row">
+              <button type="button" id="btn-ai-check" class="btn secondary">Verify with AI</button>
+              <span id="ai-result" class="ai-result"></span>
+            </div>
+
+            <div class="form-row">
+              <button type="submit" class="btn primary" id="btn-submit">Submit</button>
+              <button type="reset" class="btn" id="btn-reset">Reset</button>
+            </div>
+
+            <div id="form-message" class="form-message" hidden></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="page-support" class="page" aria-hidden="true">
+        <div class="card">
+          <h2 id="support-title">Support</h2>
+          <p id="support-how">How UrbanRoads works</p>
+          <p id="support-contact">If you find a bug, contact: <a href="mailto:support@urbanroads.app">support@urbanroads.app</a></p>
+          <div class="support-actions">
+            <a class="btn primary" href="mailto:support@urbanroads.app" id="btn-contact">Contact Support</a>
+            <a class="btn" href="mailto:suggestions@urbanroads.app" id="btn-suggest">Send Suggestion</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-settings" class="page" aria-hidden="true">
+        <div class="card settings-card">
+          <h2 id="settings-title">Settings</h2>
+          <div class="setting">
+            <label>Language</label>
+            <select id="lang-select">
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="setting">
+            <label>Appearance</label>
+            <label class="switch"><input type="checkbox" id="toggle-dark" /><span class="slider"></span> Dark</label>
+          </div>
+          <div class="setting">
+            <label>Remember map</label>
+            <label class="switch"><input type="checkbox" id="toggle-remember" /><span class="slider"></span></label>
+          </div>
+          <div class="setting">
+            <p id="version">Version: 0.1.0</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (mobile style) -->
+    <nav class="bottom-nav" role="navigation" aria-label="Main">
+      <button class="nav-item active" data-target="page-map" id="nav-map">🗺️<span>Map</span></button>
+      <button class="nav-item" data-target="page-report" id="nav-report">⚠️<span>Report</span></button>
+      <button class="nav-item" data-target="page-support" id="nav-support">💬<span>Support</span></button>
+    </nav>
+
+    <!-- Info panel -->
+    <div id="info" class="info hidden">
+      <button id="info-close" class="info-close">×</button>
+      <h3 id="info-title">Info</h3>
+      <div id="info-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

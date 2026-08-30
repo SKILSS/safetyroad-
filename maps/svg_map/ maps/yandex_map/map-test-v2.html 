@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Yandex Map Quick Test</title>
+<!-- Replace YOUR_YANDEX_MAPS_API_KEY in the script URL if you want to test Yandex -->
+<script src="https://api-maps.yandex.ru/2.1/?apikey=YOUR_YANDEX_MAPS_API_KEY&lang=ru_RU" type="text/javascript"></script>
+<style>html,body,#map{height:100%;margin:0}</style>
+</head><body>
+<div id="map"></div>
+<script>
+(function(){
+  const KAZAN=[55.7887,49.1221];
+  if(!window.ymaps){document.getElementById('map').innerText='Yandex API not loaded.';return;}
+  ymaps.ready(function(){
+    const map = new ymaps.Map('map',{center:KAZAN,zoom:12,controls:['zoomControl']});
+  });
+})();
+</script>
+</body></html>

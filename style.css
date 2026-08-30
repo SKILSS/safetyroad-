@@ -1,0 +1,84 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#0b74ff;
+  --success:#16a34a;
+  --danger:#ef4444;
+  --shadow: 0 10px 30px rgba(2,6,23,0.08);
+  --radius:12px;
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;font-family:Inter, system-ui, Arial;background:var(--bg);color:#0f172a}
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* Topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(180deg,var(--card),#f9fbff);box-shadow:var(--shadow)}
+.brand strong{font-size:18px;display:block}
+.brand small{font-size:12px;color:var(--muted)}
+.icon-btn{border:0;background:transparent;font-size:18px;cursor:pointer}
+
+/* Content */
+.content{flex:1;position:relative;overflow:hidden}
+.page{display:none;height:100%;padding:12px;overflow:auto}
+.page.active{display:block}
+
+/* Map area */
+.map-wrap{height:60vh;position:relative}
+.map-container{width:100%;height:100%;background:linear-gradient(180deg,#e9f1ff,#f6fbff);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.map-overlay{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:8px;align-items:center}
+.map-overlay input[type=search]{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:#fff}
+.map-count{padding:8px;border-radius:8px;background:#fff;color:var(--muted);font-size:13px}
+
+/* report list panel */
+.report-list-panel{margin-top:12px;background:var(--card);padding:8px;border-radius:12px;box-shadow:var(--shadow)}
+.panel-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px}
+.report-list{list-style:none;padding:0;margin:0;max-height:28vh;overflow:auto}
+.report-item{padding:10px;border-radius:8px;margin-bottom:6px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);display:flex;justify-content:space-between;gap:10px}
+.report-item .meta{flex:1}
+.report-item .meta .title{font-weight:700}
+.report-item .meta .addr{font-size:13px;color:var(--muted)}
+
+/* Card / Form */
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow)}
+.form-card{max-width:960px}
+.report-form label{display:block;margin-top:8px;font-size:13px}
+.report-form input[type=text], .report-form input[type=search], .report-form select, .report-form textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-top:6px}
+.form-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:transparent;cursor:pointer}
+.btn.primary{background:var(--primary);color:#fff;border-color:transparent}
+.btn.secondary{background:#f3f4f6;}
+
+/* photo preview */
+.photo-preview{margin-top:8px;border-radius:8px;overflow:hidden;width:200px;height:120px}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:linear-gradient(180deg,#fff,#f7fbff);border-top:1px solid rgba(15,23,42,0.04);padding:6px 8px;gap:8px;justify-content:space-around}
+.nav-item{flex:1;padding:8px;border-radius:10px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.nav-item.active{background:linear-gradient(180deg,rgba(11,116,255,0.1),transparent)}
+
+/* Info panel */
+.info{position:fixed;right:14px;bottom:72px;width:320px;background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+.info.hidden{display:none}
+.info-close{position:absolute;right:8px;top:8px;border:0;background:transparent;font-size:18px;cursor:pointer}
+
+/* Settings */
+.settings-card .setting{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+
+/* switches */
+.switch{display:inline-flex;align-items:center;gap:8px}
+.switch input{display:none}
+.slider{width:44px;height:26px;background:#e6e6e6;border-radius:999px;display:inline-block;position:relative}
+.slider:after{content:'';position:absolute;left:4px;top:4px;width:18px;height:18px;background:#fff;border-radius:50%;transition:all .2s}
+.switch input:checked + .slider{background:var(--primary)}
+.switch input:checked + .slider:after{transform:translateX(18px)}
+
+/* responsive */
+@media (min-width:900px){
+  .app{flex-direction:row}
+  .topbar{position:sticky;top:0;width:100%}
+  .content{flex:1;padding:20px}
+  .bottom-nav{display:none}
+}

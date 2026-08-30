@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type":"Feature","properties":{"id":"central","name":"Central Federal District"},"geometry":{"type":"Polygon","coordinates":[[[30,49],[60,49],[60,58],[30,58],[30,49]]]}} ,
+    { "type":"Feature","properties":{"id":"northwest","name":"Northwestern Federal District"},"geometry":{"type":"Polygon","coordinates":[[[20,58],[40,58],[40,70],[20,70],[20,58]]]}} ,
+    { "type":"Feature","properties":{"id":"southern","name":"Southern Federal District"},"geometry":{"type":"Polygon","coordinates":[[[30,43],[60,43],[60,49],[30,49],[30,43]]]}} ,
+    { "type":"Feature","properties":{"id":"north_caucasus","name":"North Caucasian Federal District"},"geometry":{"type":"Polygon","coordinates":[[[40,42],[52,42],[52,46],[40,46],[40,42]]]}} ,
+    { "type":"Feature","properties":{"id":"volga","name":"Volga Federal District"},"geometry":{"type":"Polygon","coordinates":[[[48,51],[72,51],[72,58],[48,58],[48,51]]]}} ,
+    { "type":"Feature","properties":{"id":"ural","name":"Ural Federal District"},"geometry":{"type":"Polygon","coordinates":[[[56,52],[82,52],[82,64],[56,64],[56,52]]]}} ,
+    { "type":"Feature","properties":{"id":"siberian","name":"Siberian Federal District"},"geometry":{"type":"Polygon","coordinates":[[[80,50],[120,50],[120,66],[80,66],[80,50]]]}} ,
+    { "type":"Feature","properties":{"id":"far_east","name":"Far Eastern Federal District"},"geometry":{"type":"Polygon","coordinates":[[[120,44],[180,44],[180,75],[120,75],[120,44]]]}}
+  ]
+}
